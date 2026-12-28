@@ -1,4 +1,4 @@
-# TelePocket + OxideTerm LiveContainer 源
+# TelePocket + OxideTerm + Andarium + HGhubX LiveContainer 源
 
 在 LiveContainer 里添加源（Sources/源 → 添加）：
 
@@ -16,3 +16,7 @@ AltStore/SideStore 同样可用这个源地址。
 - **OxideTerm**：OxideTerm Mobile 官方 iOS 版（SSH / Mosh / Telnet / BLE 串口 / SFTP / 端口转发 / 云同步），
   IPA 直接指向官方 [AnalyseDeCircuit/OxideTerm-mobile](https://github.com/AnalyseDeCircuit/OxideTerm-mobile) 的 Release。
   GitHub Actions 每 6 小时自动同步官方最新版到 `source.json`，有新版在 LiveContainer 源里直接更新，不锁版本。
+- **Andarium Root / Andarium Root Lite**：iOS 上跑带 Magisk Root 的 Android 17 虚拟机，
+  IPA 直接指向官方 [TotallyNotSantaKlaus/Andarium-Root-IPA](https://github.com/TotallyNotSantaKlaus/Andarium-Root-IPA) 的 Release（包约 1.5GB，iOS 17+，需 JIT）。
+- **HGhubX**：跨平台短剧客户端官方 iOS 版，IPA 直接指向官方 [zxsos/HGhubX](https://github.com/zxsos/HGhubX) 的 Release。
+  Andarium 与 HGhubX 同样由 GitHub Actions 每 6 小时自动同步官方最新版，不锁版本。

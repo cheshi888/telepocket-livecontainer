@@ -147,10 +147,10 @@ def main():
     app["iconURL"] = ICON_URL
 
     # 源顶层说明带上两个 App（identifier 不变，已添加的源不用重新添加）
-    src["subtitle"] = "TelePocket + OxideTerm LiveContainer / AltStore 源"
+    src["subtitle"] = "TelePocket + OxideTerm + Andarium + HGhubX LiveContainer / AltStore 源"
     src["description"] = (
-        "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm Mobile（官方 iOS 版，自动同步最新 Release）更新源。"
-        "添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。"
+        "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm Mobile + Andarium Root + HGhubX 更新源，"
+        "后三者由 GitHub Actions 定时同步官方最新 Release。添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。"
     )
 
     with open(SOURCE_PATH, "w", encoding="utf-8") as f:

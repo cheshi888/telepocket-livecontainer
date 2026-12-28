@@ -1,0 +1,36 @@
+name: Sync Andarium + HGhubX
+
+# 定时把 Andarium Root / HGhubX 官方最新 Release 同步进 source.json，
+# 有新版时 LiveContainer 源里自动出现更新。不锁版本。
+on:
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-external
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync latest Andarium / HGhubX releases into source.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_external.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- source.json; then
+            echo "source.json 无变化，已是官方最新版"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          git commit -m "Sync Andarium Root + HGhubX to latest official releases"
+          git push
