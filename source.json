@@ -1,0 +1,47 @@
+{
+  "name": "TelePocket",
+  "identifier": "com.example.telepocket.source",
+  "subtitle": "TelePocket LiveContainer / AltStore 源",
+  "description": "TelePocket（Xerife TeleDisco 中文 iOS 版）更新源。添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。",
+  "iconURL": "https://raw.githubusercontent.com/cheshi888/telepocket-livecontainer/main/icon.png",
+  "website": "https://github.com/cheshi888/telepocket-livecontainer",
+  "tintColor": "2AABEE",
+  "apps": [
+    {
+      "name": "TelePocket",
+      "bundleIdentifier": "com.example.telepocket",
+      "developerName": "TelePocket",
+      "subtitle": "Telegram 私有频道网盘，与电脑版数据互通",
+      "localizedDescription": "把 Telegram 私有频道当网盘用，与 Windows 版 Tele2Drive 共用同一频道、同一索引与分片格式。首次使用需在 App 内填一次自己的 api_id/api_hash（my.telegram.org 申请），之后手机号+验证码登录。",
+      "iconURL": "https://raw.githubusercontent.com/cheshi888/telepocket-livecontainer/main/icon.png",
+      "tintColor": "2AABEE",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.1.5",
+          "buildVersion": "6",
+          "date": "2026-12-28",
+          "downloadURL": "https://github.com/cheshi888/telepocket-livecontainer/releases/download/v0.1.5/TelePocket-unsigned.ipa",
+          "size": 25776906,
+          "localizedDescription": "修复初始化卡住：全新数据库目录、空数据库密钥、主动查询授权状态、超时自动重置；登录页显示版本号。",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          {
+            "name": "com.apple.security.application-groups"
+          },
+          {
+            "name": "keychain-access-groups"
+          }
+        ],
+        "privacy": {
+          "NSPhotoLibraryUsageDescription": "TelePocket 需要访问相册，以便把你选择的照片和视频上传到你的 Telegram 频道。",
+          "NSFaceIDUsageDescription": "TelePocket 使用面容 ID 解锁加密文件的保险箱。"
+        }
+      }
+    }
+  ],
+  "news": []
+}
