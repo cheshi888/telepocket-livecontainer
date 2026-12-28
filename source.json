@@ -207,6 +207,15 @@
       },
       "versions": [
         {
+          "version": "3.11.4",
+          "buildVersion": "3.11.4",
+          "date": "2026-12-28",
+          "downloadURL": "https://github.com/cheshi888/hghubx-multi/releases/download/v3.11.4/HGhubX_3.11.4_ios.ipa",
+          "size": 8266110,
+          "localizedDescription": "非官方修改版：TVBox type0 XML + type1 JSON 多源、lives、txt/m3u 直播、单 m3u8。出处与免责见 README。",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.11.3",
           "buildVersion": "3.11.3",
           "date": "2026-12-28",
