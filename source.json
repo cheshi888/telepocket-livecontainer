@@ -83,6 +83,15 @@
       ],
       "versions": [
         {
+          "version": "0.2.1",
+          "buildVersion": "101",
+          "date": "2026-12-28",
+          "downloadURL": "https://github.com/cheshi888/oxideterm-ai/releases/download/v0.2.1/OxideTerm-AI-v0.2.1-ios-unsigned.ipa",
+          "size": 22141840,
+          "localizedDescription": "OxideTerm AI 自制版 v0.2.1（OxideSens AI 自然语言 SSH 管理 + SSH/Mosh/Telnet/SFTP）。",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.2.0",
           "buildVersion": "100",
           "date": "2026-12-28",
