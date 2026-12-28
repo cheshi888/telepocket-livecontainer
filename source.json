@@ -18,12 +18,21 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.8",
+          "buildVersion": "9",
+          "date": "2026-12-28",
+          "downloadURL": "https://github.com/cheshi888/telepocket-livecontainer/releases/download/v0.1.8/TelePocket-unsigned.ipa",
+          "size": 25897153,
+          "localizedDescription": "v0.1.8 视频按介绍命名（代号视频用 caption 前段做名称，旧视频同步时自动改名，同名编号去重）+ 性能优化（批量导入一次落盘、索引缓存、列表排序缓存、缩略图内存缓存、进度节流、大视频文件导入不爆内存）",
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.1.7",
           "buildVersion": "8",
           "date": "2026-12-28",
           "downloadURL": "https://github.com/cheshi888/telepocket-livecontainer/releases/download/v0.1.7/TelePocket-unsigned.ipa",
           "size": 25874060,
-          "localizedDescription": "v0.1.7 闪退/运行日志采集（异常+信号+MetricKit+异常退出检测），闪退重开自动提示上传 GitHub，日志同步落盘不丢最后记录；竞态守卫修复",
+          "localizedDescription": "v0.1.8 视频按介绍命名（代号视频用 caption 前段做名称，旧视频同步时自动改名，同名编号去重）+ 性能优化（批量导入一次落盘、索引缓存、列表排序缓存、缩略图内存缓存、进度节流、大视频文件导入不爆内存）",
           "minOSVersion": "16.0"
         },
         {
