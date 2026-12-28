@@ -18,12 +18,21 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.6",
+          "buildVersion": "7",
+          "date": "2026-12-28",
+          "downloadURL": "https://github.com/cheshi888/telepocket-livecontainer/releases/download/v0.1.6/TelePocket-unsigned.ipa",
+          "size": 25848885,
+          "localizedDescription": "v0.1.6 机器人文件同步（同步页勾选机器人立即导入）+ 多账号切换（独立登录/索引）+ 闪退加固（防重复点击、异步列表搜索）",
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.1.5",
           "buildVersion": "6",
           "date": "2026-12-28",
           "downloadURL": "https://github.com/cheshi888/telepocket-livecontainer/releases/download/v0.1.5/TelePocket-unsigned.ipa",
           "size": 25776906,
-          "localizedDescription": "修复初始化卡住：全新数据库目录、空数据库密钥、主动查询授权状态、超时自动重置；登录页显示版本号。",
+          "localizedDescription": "v0.1.6 机器人文件同步（同步页勾选机器人立即导入）+ 多账号切换（独立登录/索引）+ 闪退加固（防重复点击、异步列表搜索）",
           "minOSVersion": "16.0"
         }
       ],
