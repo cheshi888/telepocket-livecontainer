@@ -1,8 +1,8 @@
 {
   "name": "TelePocket",
   "identifier": "com.example.telepocket.source",
-  "subtitle": "TelePocket + OxideTerm AI + Andarium + HGhubX LiveContainer / AltStore 源",
-  "description": "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm AI（自制 Fork）+ Andarium Root + HGhubX 更新源，外部应用由 GitHub Actions 定时同步最新 Release。添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。",
+  "subtitle": "TelePocket + OxideTerm + Andarium + HGhubX LiveContainer / AltStore 源",
+  "description": "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm Mobile + Andarium Root + HGhubX 更新源，后三者由 GitHub Actions 定时同步官方最新 Release。添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。",
   "iconURL": "https://raw.githubusercontent.com/cheshi888/telepocket-livecontainer/main/icon.png",
   "website": "https://github.com/cheshi888/telepocket-livecontainer",
   "tintColor": "2AABEE",
@@ -190,12 +190,12 @@
       ]
     },
     {
-      "name": "HGhubX",
-      "bundleIdentifier": "com.hghubx.app",
-      "developerName": "zxsos",
-      "subtitle": "跨平台短剧客户端（Tauri 2 + React + Rust）",
-      "localizedDescription": "HGhubX 官方 iOS 版：跨平台短剧客户端，多视频源聚合、分类轮播、继续观看、倍速与定时关闭、直播 HTTP-FLV。本条目由 GitHub Actions 定时同步官方最新 Release，未签名 IPA，在 LiveContainer 里安装/更新即可，有新版源里自动出现。",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/128x128@2x.png",
+      "name": "HGhubX Multi",
+      "bundleIdentifier": "com.cheshi888.hghubxmulti",
+      "developerName": "cheshi888 (fork of zxsos/HGhubX)",
+      "subtitle": "多源版：TVBox XML/JSON + txt/m3u 直播 + m3u8",
+      "localizedDescription": "HGhubX 非官方多源修改版：TVBox type0 XML + type1 JSON 多订阅切换、lives、txt/m3u 直播列表、单 m3u8。感谢原作者 zxsos，免责见仓库 README。",
+      "iconURL": "https://raw.githubusercontent.com/cheshi888/hghubx-multi/main/src-tauri/icons/128x128@2x.png",
       "tintColor": "E26722",
       "category": "entertainment",
       "appPermissions": {
@@ -207,12 +207,12 @@
       },
       "versions": [
         {
-          "version": "3.10.0",
-          "buildVersion": "3.10.0",
-          "date": "2026-12-26",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.0/HGhubX_3.10.0_ios.ipa",
-          "size": 8290643,
-          "localizedDescription": "HGhubX v3.10.0\n本版围绕视觉重塑、播放体验升级与流畅度优化全面更新：带来全新影院曜石配色与晶透液态玻璃界面、分类页跨频道焦点轮播、播放定时关闭、最高 5× 倍速记忆、直播 HTTP-FLV 支持以及多项启动与滑动性能优化；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 同步独立发布 tv-v3.10.0）。\n新增与优化\n1. 全新影院曜石视觉与液态玻璃界面（#739、#740、#741、#743、#746）：重塑经典风格配色、海报卡片比例、详情背景与自适应选集；Android 默认采用经典视觉，移动端底栏支持晶透液态玻璃质感与向下滚动自动折叠收纳，桌面端同步优化侧栏与播放控件层次。\n2. 分类页跨频道焦点轮播与去重整理（#743、#757）：分类页顶部新增立体卡片轮播，按多频道轮询混排焦点推荐；自动去除快捷入口与频道列表中的重复分类项。\n3. 「我的」页继续观看横栏与设置聚类重组（#741、#745）：在「我的」页新增横向滑动「继续观看」卡片栏；将「设置」页入口移入个人页并按功能分组展示，常见操作一步直达。\n4. 视频源站点图标缓存与快切默认分组（#747、#749）：自动缓存并展示视频源站点图标，辨识更直观；打开「切换视频源」时默认定位到当前使用源所在分组并自动居中，无需每次从「全部」重新翻找。\n5. 跨平台定时关闭（#744）：在「设置 → 播放」与播放页「更多」菜单新增定时关闭，支持「播完当前集」、15～90 分钟预设、1～480 分钟自定义与运行中延长 15 分钟，到点自动暂停播放。\n6. 最高 5× 倍速与固定倍速记忆（#737）：倍速上限扩展至 5×，支持跨集、跨片记住固定播放倍速。\n7. 直播 HTTP-FLV 流式播放支持（#758）：支持声明直播 FLV 能力的视频源直接流式播放，覆盖常见视频与音频编码，无整包缓冲超时问",
+          "version": "3.11.0",
+          "buildVersion": "3.11.0",
+          "date": "2026-12-28",
+          "downloadURL": "https://github.com/cheshi888/hghubx-multi/releases/download/v3.11.0/HGhubX_3.11.0_ios.ipa",
+          "size": 8225345,
+          "localizedDescription": "非官方修改版：TVBox type0 XML + type1 JSON 多源切换、lives、txt/m3u 直播列表、单 m3u8。出处/感谢/免责见 README。未签名 IPA，LiveContainer 源安装。",
           "minOSVersion": "15.0"
         }
       ]

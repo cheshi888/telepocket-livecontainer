@@ -140,7 +140,7 @@ def sync_andarium(src):
 
 
 def sync_hghubx(src):
-    repo = "zxsos/HGhubX"
+    repo = "cheshi888/hghubx-multi"
     rel = latest_release_with(repo, lambda n: n.lower().endswith("_ios.ipa"))
     if rel is None:
         print("error: HGhubX 最近 Release 没有 iOS IPA", file=sys.stderr)
@@ -148,16 +148,15 @@ def sync_hghubx(src):
     ipa = next(a for a in rel["assets"] if a["name"].lower().endswith("_ios.ipa"))
     version = rel["tag_name"].lstrip("vV")
     template = {
-        "name": "HGhubX",
-        "bundleIdentifier": "com.hghubx.app",
-        "developerName": "zxsos",
-        "subtitle": "跨平台短剧客户端（Tauri 2 + React + Rust）",
+        "name": "HGhubX Multi",
+        "bundleIdentifier": "com.cheshi888.hghubxmulti",
+        "developerName": "cheshi888 (fork of zxsos/HGhubX)",
+        "subtitle": "多源版：TVBox XML/JSON + txt/m3u 直播 + m3u8",
         "localizedDescription": (
-            "HGhubX 官方 iOS 版：跨平台短剧客户端，多视频源聚合、分类轮播、继续观看、"
-            "倍速与定时关闭、直播 HTTP-FLV。本条目由 GitHub Actions 定时同步官方最新 Release，"
-            "未签名 IPA，在 LiveContainer 里安装/更新即可，有新版源里自动出现。"
+            "HGhubX 非官方多源修改版：TVBox type0 XML + type1 JSON 多订阅切换、lives、"
+            "txt/m3u 直播列表、单 m3u8。感谢原作者 zxsos，免责见仓库 README。"
         ),
-        "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/128x128@2x.png",
+        "iconURL": "https://raw.githubusercontent.com/cheshi888/hghubx-multi/main/src-tauri/icons/128x128@2x.png",
         "tintColor": "E26722",
         "category": "entertainment",
         "appPermissions": {
@@ -174,9 +173,10 @@ def sync_hghubx(src):
         "date": (rel.get("published_at") or "")[:10],
         "downloadURL": ipa["browser_download_url"],
         "size": ipa["size"],
-        "localizedDescription": notes(rel.get("body"), f"HGhubX 官方 v{version}。"),
+        "localizedDescription": notes(rel.get("body"), f"HGhubX Multi v{version}。"),
         "minOSVersion": "15.0",
     }
+    src["apps"] = [a for a in src.get("apps", []) if a.get("bundleIdentifier") != "com.hghubx.app"]
     upsert(src, template, entry)
     return 0
 
