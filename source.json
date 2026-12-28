@@ -18,12 +18,21 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.7",
+          "buildVersion": "8",
+          "date": "2026-12-28",
+          "downloadURL": "https://github.com/cheshi888/telepocket-livecontainer/releases/download/v0.1.7/TelePocket-unsigned.ipa",
+          "size": 25874060,
+          "localizedDescription": "v0.1.7 闪退/运行日志采集（异常+信号+MetricKit+异常退出检测），闪退重开自动提示上传 GitHub，日志同步落盘不丢最后记录；竞态守卫修复",
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.1.6",
           "buildVersion": "7",
           "date": "2026-12-28",
           "downloadURL": "https://github.com/cheshi888/telepocket-livecontainer/releases/download/v0.1.6/TelePocket-unsigned.ipa",
           "size": 25848885,
-          "localizedDescription": "v0.1.6 机器人文件同步（同步页勾选机器人立即导入）+ 多账号切换（独立登录/索引）+ 闪退加固（防重复点击、异步列表搜索）",
+          "localizedDescription": "v0.1.7 闪退/运行日志采集（异常+信号+MetricKit+异常退出检测），闪退重开自动提示上传 GitHub，日志同步落盘不丢最后记录；竞态守卫修复",
           "minOSVersion": "16.0"
         },
         {
