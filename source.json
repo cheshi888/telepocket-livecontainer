@@ -207,6 +207,15 @@
       },
       "versions": [
         {
+          "version": "3.11.1",
+          "buildVersion": "3.11.1",
+          "date": "2026-12-28",
+          "downloadURL": "https://github.com/cheshi888/hghubx-multi/releases/download/v3.11.1/HGhubX_3.11.1_ios.ipa",
+          "size": 8233267,
+          "localizedDescription": "修复 10MB 级直播 txt/m3u 导入提示「视频源脚本超出大小上限」：导入流式规范化（去非 http 线路、去重、m3u8 优先）后 gzip 压缩嵌入，脚本/包上限 2MB→8MB；播放端扫描建轻量索引分页搜索，不全量建频道对象，低内存；直播 URL 拉取上限 24MB，探测走 Range。非官方修改版，出处与免责见 README。",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.11.0",
           "buildVersion": "3.11.0",
           "date": "2026-12-28",
