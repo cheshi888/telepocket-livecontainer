@@ -1,8 +1,8 @@
 {
   "name": "TelePocket",
   "identifier": "com.example.telepocket.source",
-  "subtitle": "TelePocket + OxideTerm AI + Andarium + HGhubX LiveContainer / AltStore 源",
-  "description": "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm AI（自制 Fork）+ Andarium Root + HGhubX 更新源，外部应用由 GitHub Actions 定时同步最新 Release。添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。",
+  "subtitle": "TelePocket + OxideTerm + Andarium + HGhubX LiveContainer / AltStore 源",
+  "description": "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm Mobile + Andarium Root + HGhubX 更新源，后三者由 GitHub Actions 定时同步官方最新 Release。添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。",
   "iconURL": "https://raw.githubusercontent.com/cheshi888/telepocket-livecontainer/main/icon.png",
   "website": "https://github.com/cheshi888/telepocket-livecontainer",
   "tintColor": "2AABEE",
@@ -206,6 +206,15 @@
         }
       },
       "versions": [
+        {
+          "version": "3.11.5",
+          "buildVersion": "3.11.5",
+          "date": "2026-12-30",
+          "downloadURL": "https://github.com/cheshi888/hghubx-multi/releases/download/v3.11.5/HGhubX_3.11.5_ios.ipa",
+          "size": 8279844,
+          "localizedDescription": "非官方修改版：TVBox type0 XML + type1 JSON 多源、lives、txt/m3u 直播、单 m3u8。出处与免责见 README。",
+          "minOSVersion": "15.0"
+        },
         {
           "version": "3.11.4",
           "buildVersion": "3.11.4",
