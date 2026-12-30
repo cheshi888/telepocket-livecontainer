@@ -1,8 +1,8 @@
 {
   "name": "TelePocket",
   "identifier": "com.example.telepocket.source",
-  "subtitle": "TelePocket + OxideTerm AI + Andarium + HGhubX LiveContainer / AltStore 源",
-  "description": "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm AI（自制 Fork）+ Andarium Root + HGhubX 更新源，外部应用由 GitHub Actions 定时同步最新 Release。添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。",
+  "subtitle": "TelePocket + OxideTerm + Andarium + HGhubX LiveContainer / AltStore 源",
+  "description": "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm Mobile + Andarium Root + HGhubX 更新源，后三者由 GitHub Actions 定时同步官方最新 Release。添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。",
   "iconURL": "https://raw.githubusercontent.com/cheshi888/telepocket-livecontainer/main/icon.png",
   "website": "https://github.com/cheshi888/telepocket-livecontainer",
   "tintColor": "2AABEE",
