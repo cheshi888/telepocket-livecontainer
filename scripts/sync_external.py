@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 Andarium Root / HGhubX 官方最新 Release 的 iOS IPA 同步进 source.json。
+"""把 Andarium Root / HGhubX 原版与 Multi 最新 Release 的 iOS IPA 同步进 source.json。
 
 不锁版本：每次运行扫描官方最近的 Release，取第一个带目标 IPA 的正式版，
 更新（或新增）apps 里对应条目。历史版本保留最多 20 条，同版本重复运行
@@ -12,11 +12,12 @@ import sys
 import urllib.request
 
 SOURCE_PATH = os.environ.get("SOURCE_JSON", "source.json")
-SUBTITLE = "TelePocket + OxideTerm + Andarium + HGhubX LiveContainer / AltStore 源"
+SUBTITLE = "TelePocket + OxideTerm AI + Andarium + HGhubX 原版/Multi LiveContainer / AltStore 源"
 DESCRIPTION = (
-    "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm Mobile + Andarium Root + HGhubX 更新源，"
-    "后三者由 GitHub Actions 定时同步官方最新 Release。添加后在 LiveContainer 里直接安装/更新，"
-    "不用每次下载传输 IPA。"
+    "TelePocket（Xerife TeleDisco 中文 iOS 版）+ OxideTerm AI + Andarium Root + "
+    "HGhubX 原版（zxsos 官方）与 HGhubX Multi（多源修改版）并存更新源，"
+    "外部与自制条目由 GitHub Actions 定时同步最新 Release，不锁版本。"
+    "添加后在 LiveContainer 里直接安装/更新，不用每次下载传输 IPA。"
 )
 
 ANDARIUM_PERMISSIONS = {
@@ -139,47 +140,69 @@ def sync_andarium(src):
     return 0
 
 
-def sync_hghubx(src):
-    repo = "cheshi888/hghubx-multi"
+HGHUBX_PERMISSIONS = {
+    "entitlements": [],
+    "privacy": {
+        "NSCameraUsageDescription": "HGhubX 需要相机权限用于扫码等功能。",
+        "NSLocalNetworkUsageDescription": "HGhubX 需要本地网络权限访问局域网内的视频源服务。",
+    },
+}
+
+
+def _sync_hghubx_one(src, repo, template, label):
     rel = latest_release_with(repo, lambda n: n.lower().endswith("_ios.ipa"))
     if rel is None:
-        print("error: HGhubX 最近 Release 没有 iOS IPA", file=sys.stderr)
+        print(f"error: {label} 最近 Release 没有 iOS IPA", file=sys.stderr)
         return 1
     ipa = next(a for a in rel["assets"] if a["name"].lower().endswith("_ios.ipa"))
     version = rel["tag_name"].lstrip("vV")
-    template = {
-        "name": "HGhubX Multi",
-        "bundleIdentifier": "com.cheshi888.hghubxmulti",
-        "developerName": "cheshi888 (fork of zxsos/HGhubX)",
-        "subtitle": "多源版：TVBox XML/JSON + txt/m3u 直播 + m3u8",
-        "localizedDescription": (
-            "HGhubX 非官方多源修改版：TVBox type0 XML + type1 JSON 多订阅切换、lives、"
-            "txt/m3u 直播列表、单 m3u8。感谢原作者 zxsos，免责见仓库 README。"
-        ),
-        "iconURL": "https://raw.githubusercontent.com/cheshi888/hghubx-multi/main/src-tauri/icons/128x128@2x.png",
-        "tintColor": "E26722",
-        "category": "entertainment",
-        "appPermissions": {
-            "entitlements": [],
-            "privacy": {
-                "NSCameraUsageDescription": "HGhubX 需要相机权限用于扫码等功能。",
-                "NSLocalNetworkUsageDescription": "HGhubX 需要本地网络权限访问局域网内的视频源服务。",
-            },
-        },
-    }
     entry = {
         "version": version,
         "buildVersion": version,
         "date": (rel.get("published_at") or "")[:10],
         "downloadURL": ipa["browser_download_url"],
         "size": ipa["size"],
-        "localizedDescription": notes(rel.get("body"), f"HGhubX Multi v{version}。"),
+        "localizedDescription": notes(rel.get("body"), f"{label} v{version}。"),
         "minOSVersion": "15.0",
     }
-    src["apps"] = [a for a in src.get("apps", []) if a.get("bundleIdentifier") != "com.hghubx.app"]
     upsert(src, template, entry)
     return 0
 
+
+def sync_hghubx(src):
+    """原版（zxsos 官方）与 Multi（自制多源版）并存，各自同步最新，不互相删除。"""
+    rc = _sync_hghubx_one(src, "zxsos/HGhubX", {
+        "name": "HGhubX",
+        "bundleIdentifier": "com.hghubx.app",
+        "developerName": "zxsos",
+        "subtitle": "原版：跨平台短剧客户端（官方）",
+        "localizedDescription": (
+            "HGhubX 官方 iOS 版：跨平台短剧客户端，多视频源聚合、分类轮播、继续观看、"
+            "倍速与定时关闭、直播 HTTP-FLV。本条目由 GitHub Actions 定时同步官方最新 Release，"
+            "未签名 IPA，在 LiveContainer 里安装/更新即可，有新版源里自动出现。"
+            "与多源修改版 HGhubX Multi 并存，可同时安装。"
+        ),
+        "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/128x128@2x.png",
+        "tintColor": "E26722",
+        "category": "entertainment",
+        "appPermissions": HGHUBX_PERMISSIONS,
+    }, "HGhubX 原版")
+    rc |= _sync_hghubx_one(src, "cheshi888/hghubx-multi", {
+        "name": "HGhubX Multi",
+        "bundleIdentifier": "com.cheshi888.hghubxmulti",
+        "developerName": "cheshi888 (fork of zxsos/HGhubX)",
+        "subtitle": "多源版：TVBox XML/JSON + txt/m3u 直播 + m3u8 + HPP 插件",
+        "localizedDescription": (
+            "HGhubX 非官方多源修改版：TVBox type0 XML + type1 JSON 多订阅切换、lives、"
+            "txt/m3u 直播列表、单 m3u8、HPP 插件 manifest 导入、测活清理与多源聚合。"
+            "感谢原作者 zxsos，免责见仓库 README。与原版 HGhubX 并存，可同时安装。"
+        ),
+        "iconURL": "https://raw.githubusercontent.com/cheshi888/hghubx-multi/main/src-tauri/icons/128x128@2x.png",
+        "tintColor": "E26722",
+        "category": "entertainment",
+        "appPermissions": HGHUBX_PERMISSIONS,
+    }, "HGhubX Multi")
+    return rc
 
 def main():
     with open(SOURCE_PATH, encoding="utf-8") as f:

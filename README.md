@@ -19,5 +19,7 @@ AltStore/SideStore 同样可用这个源地址。
   GitHub Actions 每 6 小时自动同步官方最新版到 `source.json`，有新版在 LiveContainer 源里直接更新，不锁版本。
 - **Andarium Root / Andarium Root Lite**：iOS 上跑带 Magisk Root 的 Android 17 虚拟机，
   IPA 直接指向官方 [TotallyNotSantaKlaus/Andarium-Root-IPA](https://github.com/TotallyNotSantaKlaus/Andarium-Root-IPA) 的 Release（包约 1.5GB，iOS 17+，需 JIT）。
-- **HGhubX**：跨平台短剧客户端官方 iOS 版，IPA 直接指向官方 [zxsos/HGhubX](https://github.com/zxsos/HGhubX) 的 Release。
-  Andarium 与 HGhubX 同样由 GitHub Actions 每 6 小时自动同步官方最新版，不锁版本。
+- **HGhubX（原版）**：跨平台短剧客户端官方 iOS 版，IPA 直接指向官方 [zxsos/HGhubX](https://github.com/zxsos/HGhubX) 的 Release。
+- **HGhubX Multi（多源修改版）**：自制 Fork（TVBox XML/JSON + txt/m3u 直播 + m3u8 + HPP 插件 + 测活聚合），
+  IPA 指向自制仓 [cheshi888/hghubx-multi](https://github.com/cheshi888/hghubx-multi) 的 Release，感谢原作者 zxsos，非官方版。
+  原版与 Multi 包名不同、并存可同时安装；Andarium 与两个 HGhubX 同样由 GitHub Actions 每 6 小时自动同步最新版，不锁版本。
